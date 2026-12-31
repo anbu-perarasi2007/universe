@@ -1,0 +1,200 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: radial-gradient(
+        circle at center,
+        #18213a,
+        #090e20 65%,
+        #030611
+    );
+    color: #f5e8c8;
+    font-family: Georgia, serif;
+    overflow: hidden;
+}
+
+.welcome-screen {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+    position: relative;
+    z-index: 2;
+}
+
+.top-label {
+    color: #c9a96e;
+    letter-spacing: 5px;
+    font-size: 12px;
+    margin-bottom: 45px;
+}
+
+.sparkle {
+    color: #d8bb7a;
+    font-size: 65px;
+    margin-bottom: 20px;
+    animation: glow 2s infinite alternate;
+}
+
+h1 {
+    font-size: clamp(38px, 7vw, 65px);
+    font-weight: normal;
+    line-height: 1.3;
+}
+
+h1 span {
+    color: #d8bb7a;
+    font-style: italic;
+}
+
+.subtitle {
+    color: #b7bbca;
+    margin-top: 25px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+button {
+    margin-top: 45px;
+    padding: 16px 30px;
+    background: linear-gradient(135deg, #e2c58a, #a98445);
+    color: #101426;
+    border: none;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.07);
+    box-shadow: 0 0 25px #c9a96e80;
+}
+
+.footer {
+    position: absolute;
+    bottom: 30px;
+    color: #9b9eae;
+    font-size: 13px;
+}
+
+@keyframes glow {
+    from {
+        opacity: 0.5;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+    .star-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.star {
+    position: absolute;
+    color: #d8bb7a;
+    font-size: 10px;
+    animation: twinkle 2s infinite alternate;
+}
+
+.star-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 40px;
+    max-width: 350px;
+}
+
+.magic-star {
+    background: transparent;
+    border: 1px solid #d8bb7a;
+    color: #e8cd91;
+    font-size: 30px;
+    padding: 15px;
+    margin: 0;
+    width: 65px;
+    height: 65px;
+}
+
+@keyframes twinkle {
+    from { opacity: 0.2; transform: scale(0.7); }
+    to { opacity: 1; transform: scale(1.3); }
+}
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 30px;
+    width: min(300px, 90vw);
+}
+
+.menu button {
+    margin: 0;
+    width: 100%;
+}
+
+.firework {
+    font-size: 55px;
+    margin: 30px 0;
+    animation: glow 1s infinite alternate;
+}
+/* Smooth transitions */
+.welcome-screen {
+    animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Golden sparkle trail */
+.sparkle-dot {
+    position: fixed;
+    width: 7px;
+    height: 7px;
+    background: #d8bb7a;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 10;
+    box-shadow: 0 0 12px #e5c47d;
+    animation: sparkleFade 0.8s forwards;
+}
+
+@keyframes sparkleFade {
+    to {
+        opacity: 0;
+        transform: scale(2);
+    }
+}
+
+/* Premium buttons */
+button {
+    transition: all 0.3s ease;
+}
+
+button:active {
+    transform: scale(0.94);
+}
+}
